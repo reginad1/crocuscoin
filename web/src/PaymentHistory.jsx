@@ -32,7 +32,7 @@ export default function PaymentHistory({ debt, version, onChanged }) {
                 payments.length === 0 ? (
                     <p>No payments logged yet.</p>
                 ) : (
-                    <ul>
+                    <ul className="history-list">
                         {payments.map((p) => (
                             <li key={p.id}>
                                 {shortDate(p.paid_on)}: {money(p.amount)}

@@ -1,111 +1,269 @@
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  --bg: #FAF8F5;
+  --surface: #FFFFFF;
+  --text: #2E2433;
+  --muted: #6A5F70;
+  --sage: #A6B8A0;
+  --sage-light: #E7EDE4;
+  --purple: #8B729C;
+  --purple-deep: #6B567C;
+  --raspberry: #E20942;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+  --font-body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-heading: "Fraunces", Georgia, serif;
+  --radius: 14px;
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+  color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 body {
   margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
 }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
+main {
+  max-width: 720px;
   margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
+  padding: 24px 16px 64px;
+}
+
+header {
   display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 8px;
 }
 
 h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+h2,
+h3 {
+  font-family: var(--font-heading);
+  color: var(--purple-deep);
+  line-height: 1.2;
+  margin: 0 0 12px;
 }
 
 h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
+  font-size: 1.75rem;
 }
+
 h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
+  font-size: 1.35rem;
 }
+
+h3 {
+  font-size: 1.1rem;
+  margin-top: 24px;
+}
+
 p {
+  margin: 0 0 12px;
+}
+
+section {
+  background: var(--surface);
+  border: 1px solid var(--sage-light);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-top: 16px;
+}
+
+ul {
+  margin: 0 0 12px;
+  padding-left: 1.25rem;
+}
+
+li {
+  margin-bottom: 6px;
+}
+
+/* Forms */
+form {
+  display: grid;
+  gap: 12px;
+}
+
+label {
+  display: grid;
+  gap: 4px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+input,
+select {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  font: inherit;
+  font-size: 1rem;
+  /* 16px or bigger keeps iPhones from zooming into fields */
+  color: var(--text);
+  background: #fff;
+  border: 1px solid var(--sage);
+  border-radius: 10px;
+}
+
+form p {
   margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
 }
 
-code,
-.counter {
-  font-family: var(--mono);
+/* Error messages */
+form ul,
+section>ul:last-child:not(.debt-list) {
+  margin: 0;
+  color: var(--raspberry);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* Buttons: outlined by default, filled for submit and the sign-in link */
+button,
+main>a {
   display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  font: inherit;
+  font-weight: 700;
+  color: var(--purple-deep);
+  background: transparent;
+  border: 2px solid var(--purple);
+  border-radius: 10px;
+  cursor: pointer;
+  text-decoration: none;
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+button:hover {
+  background: var(--sage-light);
+}
+
+button[type="submit"],
+main>a {
+  color: #fff;
+  background: var(--purple-deep);
+  border-color: var(--purple-deep);
+}
+
+button[type="submit"]:hover,
+main>a:hover {
+  background: var(--purple);
+  border-color: var(--purple);
+}
+
+:is(input, select, button, a):focus-visible {
+  outline: 3px solid var(--purple);
+  outline-offset: 2px;
+}
+
+/* Debt cards */
+.debt-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.debt-card {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 14px;
+  background: var(--bg);
+  border: 1px solid var(--sage);
+  border-radius: var(--radius);
+}
+
+.debt-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.debt-summary strong {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+}
+
+.debt-balance {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--purple-deep);
+}
+
+.debt-meta {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* Payment history rows */
+.history-list {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  display: grid;
+  gap: 8px;
+}
+
+.history-list li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 10px 12px;
+  background: #fff;
+  border: 1px solid var(--sage-light);
+  border-radius: 10px;
+  font-size: 0.9rem;
+}
+
+.history-list button {
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 0.85rem;
+}
+
+/* Bigger screens */
+@media (min-width: 640px) {
+  main {
+    padding: 40px 24px 80px;
+  }
+
+  h1 {
+    font-size: 2.1rem;
+  }
+
+  section {
+    padding: 24px;
+  }
+
+  section>form {
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+  }
+
+  section>form>button {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
 }

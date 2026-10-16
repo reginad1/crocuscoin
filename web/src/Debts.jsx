@@ -61,11 +61,16 @@ export default function Debts() {
 
             {debts.length === 0 && <p>No debts yet. Add your first one below.</p>}
 
-            <ul>
+            <ul className="debt-list">
                 {debts.map((d) => (
-                    <li key={d.id}>
-                        <strong>{d.name}</strong> ({kindLabels[d.kind]}): {money(d.current_balance)} at{" "}
-                        {percent(d.interest_rate)} · {statusLabels[d.status]} · {Math.round(d.progress * 100)}% thawed
+                    <li key={d.id} className="debt-card">
+                        <div className="debt-summary">
+                            <strong>{d.name}</strong>
+                            <span className="debt-balance">{money(d.current_balance)}</span>
+                        </div>
+                        <p className="debt-meta">
+                            {kindLabels[d.kind]} · {percent(d.interest_rate)} APR · {statusLabels[d.status]} · {Math.round(d.progress * 100)}% thawed
+                        </p>
                         <PaymentForm debt={d} onPaid={replaceDebt} />
                         <PaymentHistory debt={d} version={version} onChanged={replaceDebt} />
                         <BalanceCheckin debt={d} onChecked={replaceDebt} />

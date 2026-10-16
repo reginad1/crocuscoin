@@ -39,8 +39,10 @@ export default function App() {
 
   return (
     <main>
-      <h1>Hi, {user.name}!</h1>
-      <button onClick={logout}>Log out</button>
+      <header>
+        <h1>Hi, {user.name}!</h1>
+        <button onClick={logout}>Log out</button>
+      </header>
       <Household />
       <Debts />
     </main>
