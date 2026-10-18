@@ -57,4 +57,37 @@ class Debt < ApplicationRecord
       "estimated_monthly_interest" => estimated_monthly_interest
     )
   end
+
+  # This month's due date, pulled back to the last day of short months
+  def due_date_for(date = Date.current)
+    return nil if due_day.nil?
+    date.change(day: [ due_day, date.end_of_month.day ].min)
+  end
+
+  def auto_payment_amount
+    amount = planned_monthly_payment || min_monthly_payment
+    return nil if amount.nil? || amount <= 0
+    [ amount, current_balance ].min
+  end
+
+  # Logs this month's payment if it's due and hasn't been logged yet.
+  # Returns the new contribution, or nil if there was nothing to do.
+  def log_auto_payment!(today = Date.current)
+    with_lock do # reloads the row, so two runs can't double-log
+      due = due_date_for(today)
+      next unless status_active? && payment_mode_automatic?
+      next if due.nil? || today < due
+      next if created_at.to_date > due
+      next if last_auto_logged_on && last_auto_logged_on >= due
+
+      amount = auto_payment_amount
+      next if amount.nil? || amount.zero?
+
+      contribution = household.contributions.create!(
+        contributable: self, amount: amount, paid_on: due, source: "auto"
+      )
+      update!(last_auto_logged_on: due)
+      contribution
+    end
+  end
 end

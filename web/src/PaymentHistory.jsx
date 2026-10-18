@@ -35,7 +35,7 @@ export default function PaymentHistory({ debt, version, onChanged }) {
                     <ul className="history-list">
                         {payments.map((p) => (
                             <li key={p.id}>
-                                {shortDate(p.paid_on)}: {money(p.amount)}
+                                {shortDate(p.paid_on)}{p.source === "auto" ? " (auto)" : ""}: {money(p.amount)}
                                 {" "}({money(p.principal)} principal, {money(p.interest_amount)} interest)
                                 {" "}<button type="button" onClick={() => remove(p.id)}>Delete</button>
                             </li>
