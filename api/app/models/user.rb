@@ -16,7 +16,7 @@ class User < ApplicationRecord
     user
   end
 
-  def can_join?(household)
+  def can_join?(target)
     return false if household_id == target.id
     household.nil? || (household.users.count <= 1 && household.debts.none?)
   end
