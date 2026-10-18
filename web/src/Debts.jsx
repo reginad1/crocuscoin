@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { money, percent, kindLabels, statusLabels } from "./format";
 import BalanceCheckin from "./BalanceCheckIn";
+import DebtEditForm from "./DebtEditForm";
 import PaymentForm from "./PaymentForm";
 import PaymentHistory from "./PaymentHistory";
 
@@ -74,6 +75,7 @@ export default function Debts() {
                         <PaymentForm debt={d} onPaid={replaceDebt} />
                         <PaymentHistory debt={d} version={version} onChanged={replaceDebt} />
                         <BalanceCheckin debt={d} onChecked={replaceDebt} />
+                        <DebtEditForm debt={d} onSaved={replaceDebt} />
                     </li>
                 ))}
             </ul>

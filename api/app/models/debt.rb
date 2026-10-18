@@ -7,6 +7,9 @@ class Debt < ApplicationRecord
   enum :status, { active: "active", paid_off: "paid_off" }, prefix: true
   enum :payment_mode, { manual: "manual", automatic: "automatic" }, prefix: true
 
+  before_validation { self.interest_rate ||= 0 }
+  before_save :skip_this_month_when_switched_to_automatic
+
   validates :name, presence: true
   validates :starting_balance, :current_balance, numericality: { greater_than_or_equal_to: 0 }
   validates :interest_rate, numericality: { greater_than_or_equal_to: 0 }
@@ -89,5 +92,17 @@ class Debt < ApplicationRecord
       update!(last_auto_logged_on: due)
       contribution
     end
+  end
+
+  # If you flip a debt to automatic after this month's due date has passed,
+  # start from next month instead of logging a payment you already made by hand
+  def skip_this_month_when_switched_to_automatic
+    return unless payment_mode_changed? && payment_mode_automatic?
+
+    due = due_date_for(Date.current)
+    return unless due && due <= Date.current
+    return if last_auto_logged_on && last_auto_logged_on >= due
+
+    self.last_auto_logged_on = due
   end
 end

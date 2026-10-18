@@ -13,7 +13,7 @@ Rails.application.routes.draw do
   delete "/api/logout", to: "sessions#destroy"
 
   scope "/api" do
-    resources :debts, only: [ :index, :create ] do
+    resources :debts, only: [ :index, :create, :update ] do
       resources :contributions, only: [ :index, :create ]
       resources :balance_adjustments, only: [ :create ]
     end

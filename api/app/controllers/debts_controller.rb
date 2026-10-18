@@ -1,6 +1,10 @@
 class DebtsController < ApplicationController
   before_action :require_login
 
+  rescue_from ActiveRecord::RecordNotFound do
+    render json: { errors: [ "Debt not found" ] }, status: :not_found
+  end
+
   def index
     render json: current_household.debts.order(:name)
   end
@@ -16,11 +20,29 @@ class DebtsController < ApplicationController
     end
   end
 
+  def update
+    debt = current_household.debts.find(params[:id])
+
+    if debt.update(update_params)
+      render json: debt
+    else
+      render json: { errors: debt.errors.full_messages }, status: :unprocessable_entity
+    end
+  end
+
   private
 
     def debt_params
       params.require(:debt).permit(
         :name, :kind, :current_balance, :starting_balance, :interest_rate,
+        :min_monthly_payment, :planned_monthly_payment, :due_day,
+        :credit_limit, :payment_mode
+      )
+    end
+
+    def update_params
+      params.require(:debt).permit(
+        :name, :kind, :starting_balance, :interest_rate,
         :min_monthly_payment, :planned_monthly_payment, :due_day,
         :credit_limit, :payment_mode
       )
