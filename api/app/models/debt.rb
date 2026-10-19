@@ -15,6 +15,8 @@ class Debt < ApplicationRecord
   validates :interest_rate, numericality: { greater_than_or_equal_to: 0 }
   validates :due_day, inclusion: { in: 1..31 }, allow_nil: true
 
+  scope :focused, -> { where(focused: true) }
+
   # Rough interest for one month at the current balance (interest_rate is a percent)
   def estimated_monthly_interest
     (current_balance * interest_rate / 100 / 12).round(2)
@@ -32,7 +34,8 @@ class Debt < ApplicationRecord
     update!(
       current_balance: new_balance,
       status: new_balance.zero? ? "paid_off" : "active",
-      paid_off_on: new_balance.zero? ? (paid_off_on || Date.current) : nil
+      paid_off_on: new_balance.zero? ? (paid_off_on || Date.current) : nil,
+      focused: paid_off ? false : focused
     )
   end
 

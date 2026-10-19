@@ -1,9 +1,7 @@
 import { useEffect, useState } from "react";
-import { money, percent, kindLabels, statusLabels } from "./format";
-import BalanceCheckin from "./BalanceCheckIn";
-import DebtEditForm from "./DebtEditForm";
-import PaymentForm from "./PaymentForm";
-import PaymentHistory from "./PaymentHistory";
+import DebtCard from "./DebtCard";
+import Strategy from "./Strategy";
+import { kindLabels } from "./format";
 
 const emptyForm = {
     name: "",
@@ -21,16 +19,17 @@ export default function Debts() {
     const [errors, setErrors] = useState([]);
     const [version, setVersion] = useState(0);
 
-    const replaceDebt = (updated) => {
-        setDebts(debts.map((x) => (x.id === updated.id ? updated : x)));
-        setVersion((v) => v + 1);
-    };
-
-    useEffect(() => {
+    const loadDebts = () =>
         fetch("/api/debts")
             .then((res) => (res.ok ? res.json() : []))
             .then(setDebts);
-    }, []);
+
+    useEffect(() => { loadDebts(); }, []);
+
+    const replaceDebt = (updated) => {
+        setDebts((current) => current.map((x) => (x.id === updated.id ? updated : x)));
+        setVersion((v) => v + 1);
+    };
 
     const change = (field) => (e) => setForm({ ...form, [field]: e.target.value });
 
@@ -49,63 +48,72 @@ export default function Debts() {
         const data = await res.json();
 
         if (res.ok) {
-            setDebts([...debts, data]);
+            setDebts((current) => [...current, data]);
             setForm(emptyForm);
         } else {
             setErrors(data.errors || ["Something went wrong"]);
         }
     };
 
+    const active = debts.filter((d) => d.status === "active");
+    const inFocus = active.filter((d) => d.focused);
+    const everythingElse = active.filter((d) => !d.focused);
+    const bloomed = debts.filter((d) => d.status === "paid_off");
+
+    const card = (d) => (
+        <DebtCard key={d.id} debt={d} version={version} onChanged={replaceDebt} />
+    );
+
     return (
-        <section>
-            <h2>Debts</h2>
+        <>
+            <Strategy debts={debts} onApplied={loadDebts} />
 
-            {debts.length === 0 && <p>No debts yet. Add your first one below.</p>}
+            <section>
+                <h2>In focus</h2>
+                {inFocus.length === 0
+                    ? <p>Nothing in focus yet. Pick a few debts below, or use the strategy suggestion above.</p>
+                    : <ul className="debt-list">{inFocus.map(card)}</ul>}
+            </section>
 
-            <ul className="debt-list">
-                {debts.map((d) => (
-                    <li key={d.id} className="debt-card">
-                        <div className="debt-summary">
-                            <strong>{d.name}</strong>
-                            <span className="debt-balance">{money(d.current_balance)}</span>
-                        </div>
-                        <p className="debt-meta">
-                            {kindLabels[d.kind]} · {percent(d.interest_rate)} APR · {statusLabels[d.status]} · {Math.round(d.progress * 100)}% thawed
-                        </p>
-                        <PaymentForm debt={d} onPaid={replaceDebt} />
-                        <PaymentHistory debt={d} version={version} onChanged={replaceDebt} />
-                        <BalanceCheckin debt={d} onChecked={replaceDebt} />
-                        <DebtEditForm debt={d} onSaved={replaceDebt} />
-                    </li>
-                ))}
-            </ul>
+            <section>
+                <h2>Everything else</h2>
+                {everythingElse.length === 0
+                    ? <p>No other debts yet.</p>
+                    : <ul className="debt-list">{everythingElse.map(card)}</ul>}
+            </section>
 
-            <h3>Add a debt</h3>
-            <form onSubmit={submit}>
-                <label>Name <input value={form.name} onChange={change("name")} required /></label>
-                <label>Type
-                    <select value={form.kind} onChange={change("kind")}>
-                        {Object.entries(kindLabels).map(([value, label]) => (
-                            <option key={value} value={value}>{label}</option>
-                        ))}
-                    </select>
-                </label>
-                <label>Balance <input type="number" step="0.01" value={form.current_balance} onChange={change("current_balance")} required /></label>
-                <label>APR % <input type="number" step="0.001" value={form.interest_rate} onChange={change("interest_rate")} /></label>
-                <label>Minimum payment <input type="number" step="0.01" value={form.min_monthly_payment} onChange={change("min_monthly_payment")} /></label>
-                <label>Due day of month <input type="number" min="1" max="31" value={form.due_day} onChange={change("due_day")} /></label>
-                <label>Logging
-                    <select value={form.payment_mode} onChange={change("payment_mode")}>
-                        <option value="manual">Manual</option>
-                        <option value="automatic">Automatic</option>
-                    </select>
-                </label>
-                <button type="submit">Add debt</button>
-            </form>
-
-            {errors.length > 0 && (
-                <ul>{errors.map((msg) => <li key={msg}>{msg}</li>)}</ul>
+            {bloomed.length > 0 && (
+                <section>
+                    <h2>Bloomed 🌷</h2>
+                    <ul className="debt-list">{bloomed.map(card)}</ul>
+                </section>
             )}
-        </section>
+
+            <section>
+                <h2>Add a debt</h2>
+                <form onSubmit={submit}>
+                    <label>Name <input value={form.name} onChange={change("name")} required /></label>
+                    <label>Type
+                        <select value={form.kind} onChange={change("kind")}>
+                            {Object.entries(kindLabels).map(([value, label]) => (
+                                <option key={value} value={value}>{label}</option>
+                            ))}
+                        </select>
+                    </label>
+                    <label>Balance <input type="number" step="0.01" value={form.current_balance} onChange={change("current_balance")} required /></label>
+                    <label>APR % <input type="number" step="0.001" value={form.interest_rate} onChange={change("interest_rate")} /></label>
+                    <label>Minimum payment <input type="number" step="0.01" value={form.min_monthly_payment} onChange={change("min_monthly_payment")} /></label>
+                    <label>Due day of month <input type="number" min="1" max="31" value={form.due_day} onChange={change("due_day")} /></label>
+                    <label>Logging
+                        <select value={form.payment_mode} onChange={change("payment_mode")}>
+                            <option value="manual">Manual</option>
+                            <option value="automatic">Automatic</option>
+                        </select>
+                    </label>
+                    <button type="submit">Add debt</button>
+                    {errors.length > 0 && <ul>{errors.map((msg) => <li key={msg}>{msg}</li>)}</ul>}
+                </form>
+            </section>
+        </>
     );
 }

@@ -21,4 +21,7 @@ Rails.application.routes.draw do
     resource :household, only: [ :show ]
     resources :invitations, only: [ :create ]
   end
+  resource :strategy, only: [ :show, :update ] do
+    post :apply
+  end
 end

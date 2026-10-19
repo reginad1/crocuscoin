@@ -44,7 +44,7 @@ class DebtsController < ApplicationController
       params.require(:debt).permit(
         :name, :kind, :starting_balance, :interest_rate,
         :min_monthly_payment, :planned_monthly_payment, :due_day,
-        :credit_limit, :payment_mode
+        :credit_limit, :payment_mode, :credit_limit, :payment_mode, :focused
       )
     end
 end
