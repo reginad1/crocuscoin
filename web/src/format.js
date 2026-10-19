@@ -21,3 +21,6 @@ export const shortDate = (iso) =>
         day: "numeric",
         year: "numeric",
     });
+
+export const monthYear = (iso) =>
+    new Date(`${iso}T00:00:00`).toLocaleDateString("en-US", { month: "short", year: "numeric" });

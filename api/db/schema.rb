@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_10_19_155132) do
+ActiveRecord::Schema[8.1].define(version: 2026_10_19_173727) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -66,6 +66,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_19_155132) do
     t.datetime "updated_at", null: false
     t.date "last_auto_logged_on"
     t.boolean "focused", default: false, null: false
+    t.boolean "roll_payment_on_payoff", default: true, null: false
     t.index ["household_id", "focused"], name: "index_debts_on_household_id_and_focused"
     t.index ["household_id", "status"], name: "index_debts_on_household_id_and_status"
     t.index ["household_id"], name: "index_debts_on_household_id"
@@ -77,6 +78,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_19_155132) do
     t.datetime "updated_at", null: false
     t.string "strategy", default: "snowball", null: false
     t.integer "focus_count", default: 3, null: false
+    t.decimal "extra_monthly_payment", precision: 12, scale: 2, default: "0.0", null: false
   end
 
   create_table "invitations", force: :cascade do |t|

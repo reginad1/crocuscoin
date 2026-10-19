@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import DebtCard from "./DebtCard";
 import Strategy from "./Strategy";
+import PayoffPanel from "./PayoffPanel";
 import { kindLabels } from "./format";
 
 const emptyForm = {
@@ -28,6 +29,11 @@ export default function Debts() {
 
     const replaceDebt = (updated) => {
         setDebts((current) => current.map((x) => (x.id === updated.id ? updated : x)));
+        setVersion((v) => v + 1);
+    };
+
+    const removeDebt = (id) => {
+        setDebts((current) => current.filter((x) => x.id !== id));
         setVersion((v) => v + 1);
     };
 
@@ -61,12 +67,13 @@ export default function Debts() {
     const bloomed = debts.filter((d) => d.status === "paid_off");
 
     const card = (d) => (
-        <DebtCard key={d.id} debt={d} version={version} onChanged={replaceDebt} />
+        <DebtCard key={d.id} debt={d} version={version} onChanged={replaceDebt} onDeleted={removeDebt} />
     );
 
     return (
         <>
-            <Strategy debts={debts} onApplied={loadDebts} />
+            <PayoffPanel debts={debts} version={version} />
+            <Strategy debts={debts} onApplied={loadDebts} onChanged={() => setVersion((v) => v + 1)} />
 
             <section>
                 <h2>In focus</h2>

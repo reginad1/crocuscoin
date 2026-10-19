@@ -29,6 +29,11 @@ class DebtsController < ApplicationController
       render json: { errors: debt.errors.full_messages }, status: :unprocessable_entity
     end
   end
+  def destroy
+    debt = current_household.debts.find(params[:id])
+    debt.destroy!
+    head :no_content
+  end
 
   private
 
@@ -36,7 +41,7 @@ class DebtsController < ApplicationController
       params.require(:debt).permit(
         :name, :kind, :current_balance, :starting_balance, :interest_rate,
         :min_monthly_payment, :planned_monthly_payment, :due_day,
-        :credit_limit, :payment_mode
+        :credit_limit, :payment_mode, :focused, :roll_payment_on_payoff
       )
     end
 
@@ -44,7 +49,7 @@ class DebtsController < ApplicationController
       params.require(:debt).permit(
         :name, :kind, :starting_balance, :interest_rate,
         :min_monthly_payment, :planned_monthly_payment, :due_day,
-        :credit_limit, :payment_mode, :credit_limit, :payment_mode, :focused
+        :credit_limit, :payment_mode, :credit_limit, :payment_mode, :focused, :roll_payment_on_payoff
       )
     end
 end

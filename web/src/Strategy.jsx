@@ -7,7 +7,7 @@ const labels = {
 
 const json = { "Content-Type": "application/json" };
 
-export default function Strategy({ debts, onApplied }) {
+export default function Strategy({ debts, onApplied, onChanged }) {
     const [settings, setSettings] = useState(null);
     const [error, setError] = useState("");
 
@@ -27,8 +27,10 @@ export default function Strategy({ debts, onApplied }) {
             body: JSON.stringify({ household: changes }),
         });
         const data = await res.json();
-        if (res.ok) setSettings(data);
-        else setError((data.errors || ["Something went wrong"]).join(", "));
+        if (res.ok) {
+            setSettings(data);
+            onChanged?.();
+        } else setError((data.errors || ["Something went wrong"]).join(", "));
     };
 
     const apply = async () => {

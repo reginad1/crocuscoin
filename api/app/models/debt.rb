@@ -1,6 +1,6 @@
 class Debt < ApplicationRecord
   belongs_to :household
-  has_many :contributions, as: :contributable, dependent: :destroy
+  has_many :contributions, as: :contributable, dependent: :delete_all
   has_many :balance_adjustments, dependent: :destroy
 
   enum :kind, { card: "card", loan: "loan", mortgage: "mortgage", other: "other" }, prefix: true

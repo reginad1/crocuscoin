@@ -8,7 +8,7 @@ class StrategiesController < ApplicationController
   def update
     household = current_household
 
-    if household.update(params.require(:household).permit(:strategy, :focus_count))
+    if household.update(params.require(:household).permit(:strategy, :focus_count, :extra_monthly_payment))
       render json: payload
     else
       render json: { errors: household.errors.full_messages }, status: :unprocessable_entity
@@ -34,6 +34,7 @@ class StrategiesController < ApplicationController
       {
         strategy: household.strategy,
         focus_count: household.focus_count,
+        extra_monthly_payment: household.extra_monthly_payment,
         suggested_ids: household.suggested_focus.map(&:id)
       }
     end

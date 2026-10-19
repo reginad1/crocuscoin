@@ -267,3 +267,83 @@ main>a:hover {
     justify-self: start;
   }
 }
+
+/* Payoff banners */
+.payoff-grid {
+  display: grid;
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.payoff-banner {
+  background: var(--sage-light);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+
+.payoff-banner h3 {
+  margin: 0 0 4px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.payoff-date {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.75rem;
+  color: var(--purple-deep);
+}
+
+.payoff-lines {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  display: grid;
+  gap: 6px;
+  font-size: 0.9rem;
+}
+
+/* Checkbox rows */
+.check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 400;
+  font-size: 0.9rem;
+}
+
+.check input {
+  width: 22px;
+  min-height: 22px;
+  accent-color: var(--purple-deep);
+}
+
+@media (min-width: 640px) {
+  .payoff-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Icon buttons (trash) */
+.debt-summary-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon-button {
+  min-height: 36px;
+  width: 36px;
+  padding: 0;
+  color: var(--muted);
+  border: 1px solid transparent;
+  background: transparent;
+}
+
+.icon-button:hover {
+  color: var(--raspberry);
+  background: transparent;
+  border-color: var(--raspberry);
+}
